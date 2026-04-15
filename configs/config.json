@@ -981,7 +981,7 @@
   "request_defaults": {
     "timeout_seconds": 30,
     "follow_redirects": true,
-    "verify_ssl": true,
+    "verify_ssl": false,
     "user_agent": "http-cli/1.0"
   },
   "storage": {
