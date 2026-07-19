@@ -1,0 +1,117 @@
+name: Release
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.bump.outputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Bump patch version
+        id: bump
+        run: |
+          latest=$(git tag -l 'v*.*.*' --sort=-v:refname | head -n1)
+          if [ -z "$latest" ]; then
+            latest="v0.0.0"
+          fi
+          latest_num="${latest#v}"
+          IFS=. read -r major minor patch <<< "$latest_num"
+          patch=$((patch + 1))
+          tag="v${major}.${minor}.${patch}"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "Next version: ${tag} (from ${latest})"
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.bump.outputs.tag }}
+        run: |
+          gh release create "$TAG" \
+            --draft \
+            --target "${{ github.sha }}" \
+            --title "$TAG" \
+            --notes "$(cat <<'EOF'
+          ## Binaries
+
+          | Platform | Asset |
+          |---|---|
+          | Linux amd64 | `http-cli_linux_amd64` |
+          | Linux arm64 | `http-cli_linux_arm64` |
+          | macOS Intel (amd64) | `http-cli_darwin_amd64` |
+          | macOS Apple Silicon (arm64) | `http-cli_darwin_arm64` |
+          | Windows amd64 | `http-cli_windows_amd64.exe` |
+
+          See the README for install commands.
+          EOF
+          )"
+
+  build-and-push:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            goos: linux
+            targets: |
+              amd64 http-cli_linux_amd64
+              arm64 http-cli_linux_arm64
+          - platform: macos
+            goos: darwin
+            targets: |
+              amd64 http-cli_darwin_amd64
+              arm64 http-cli_darwin_arm64
+          - platform: windows
+            goos: windows
+            targets: |
+              amd64 http-cli_windows_amd64.exe
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build and upload ${{ matrix.platform }}
+        env:
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          TARGETS: ${{ matrix.targets }}
+        run: |
+          assets=()
+          while read -r goarch asset; do
+            [ -z "$goarch" ] && continue
+            echo "Building ${GOOS}/${goarch} -> ${asset}"
+            GOARCH="$goarch" go build -ldflags="-s -w" -o "$asset" ./cmd/http-cli
+            assets+=("$asset")
+          done <<< "$TARGETS"
+
+          echo "Uploading ${assets[*]} to ${TAG}"
+          gh release upload "$TAG" "${assets[@]}" --clobber
+
+  publish:
+    needs: [prepare, build-and-push]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          gh release edit "$TAG" --draft=false --latest

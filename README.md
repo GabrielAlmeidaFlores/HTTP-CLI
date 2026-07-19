@@ -32,26 +32,53 @@ A terminal-native HTTP client — like Postman, but lives in your terminal.
 
 ## Installation
 
-### Download binary (Linux / macOS)
+### Download binary
 
-Go to the [Releases](https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases) page and download the binary for your platform.
+Go to the [Releases](https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases) page and download the binary for your platform, or use the commands below.
 
-**Linux:**
+**Linux (amd64):**
 
 ```bash
-curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli \
+curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli_linux_amd64 \
   -o http-cli
 chmod +x http-cli
 sudo mv http-cli /usr/local/bin/http-cli
 ```
 
-**macOS:**
+**Linux (arm64):**
 
 ```bash
-curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli \
+curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli_linux_arm64 \
   -o http-cli
 chmod +x http-cli
 sudo mv http-cli /usr/local/bin/http-cli
+```
+
+**macOS Apple Silicon (arm64):**
+
+```bash
+curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli_darwin_arm64 \
+  -o http-cli
+chmod +x http-cli
+xattr -d com.apple.quarantine http-cli 2>/dev/null || true
+sudo mv http-cli /usr/local/bin/http-cli
+```
+
+**macOS Intel (amd64):**
+
+```bash
+curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli_darwin_amd64 \
+  -o http-cli
+chmod +x http-cli
+xattr -d com.apple.quarantine http-cli 2>/dev/null || true
+sudo mv http-cli /usr/local/bin/http-cli
+```
+
+**Windows (amd64):**
+
+```powershell
+Invoke-WebRequest -Uri https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli_windows_amd64.exe `
+  -OutFile http-cli.exe
 ```
 
 After installation, run from anywhere:
@@ -85,15 +112,41 @@ go run ./cmd/http-cli
 
 ### Binary
 
-Re-run the same install command for your platform — it overwrites the existing binary:
+Re-run the same install command for your platform — it overwrites the existing binary.
 
-**Linux / macOS:**
+**Linux (amd64):**
 
 ```bash
-curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli \
-  -o http-cli
-chmod +x http-cli
-sudo mv http-cli /usr/local/bin/http-cli
+curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli_linux_amd64 \
+  -o http-cli && chmod +x http-cli && sudo mv http-cli /usr/local/bin/http-cli
+```
+
+**Linux (arm64):**
+
+```bash
+curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli_linux_arm64 \
+  -o http-cli && chmod +x http-cli && sudo mv http-cli /usr/local/bin/http-cli
+```
+
+**macOS Apple Silicon (arm64):**
+
+```bash
+curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli_darwin_arm64 \
+  -o http-cli && chmod +x http-cli && sudo mv http-cli /usr/local/bin/http-cli
+```
+
+**macOS Intel (amd64):**
+
+```bash
+curl -L https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli_darwin_amd64 \
+  -o http-cli && chmod +x http-cli && sudo mv http-cli /usr/local/bin/http-cli
+```
+
+**Windows (amd64):**
+
+```powershell
+Invoke-WebRequest -Uri https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases/latest/download/http-cli_windows_amd64.exe `
+  -OutFile http-cli.exe
 ```
 
 ### From source
