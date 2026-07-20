@@ -1,8 +1,23 @@
-# HTTP CLI
+<p align="center">
+  <img src="https://raw.githubusercontent.com/GabrielAlmeidaFlores/GabrielAlmeidaFlores/main/assets/HTTP-CLI/http-cli-logo.png" alt="HTTP CLI" width="220"/>
+</p>
 
-A terminal-native HTTP client — like Postman, but lives in your terminal.
+<h1 align="center">HTTP CLI</h1>
 
-<img src="https://raw.githubusercontent.com/GabrielAlmeidaFlores/GabrielAlmeidaFlores/main/assets/HTTP-CLI/http-cli.gif"/>
+<p align="center">
+  <strong>A terminal-native HTTP client — like Postman, but in your terminal.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/GabrielAlmeidaFlores/HTTP-CLI/releases"><img src="https://img.shields.io/github/v/release/GabrielAlmeidaFlores/HTTP-CLI?style=flat-square&color=00d700" alt="Release"/></a>
+  <a href="https://github.com/GabrielAlmeidaFlores/HTTP-CLI/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License"/></a>
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/go-1.21+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go"/></a>
+  <a href="https://github.com/charmbracelet/bubbletea"><img src="https://img.shields.io/badge/TUI-Bubble%20Tea-FF69B4?style=flat-square" alt="Bubble Tea"/></a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/GabrielAlmeidaFlores/GabrielAlmeidaFlores/main/assets/HTTP-CLI/http-cli.gif" alt="HTTP CLI demo" width="800"/>
+</p>
 
 `http-cli` is a fully interactive TUI HTTP testing tool built in Go. Create, organize, and execute HTTP requests without leaving the terminal. Vim-style navigation, fully config-driven keybindings and colors, persistent storage, and contextual hints make it a complete replacement for GUI HTTP clients in keyboard-driven workflows.
 
